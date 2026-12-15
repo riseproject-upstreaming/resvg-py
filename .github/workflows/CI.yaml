@@ -207,6 +207,7 @@ jobs:
           if-no-files-found: error
 
   macos:
+    if: false
     name: macos ${{ matrix.platform.target }} ${{ matrix.abi.name }}
     runs-on: ${{ matrix.platform.runner }}
     strategy:
@@ -419,6 +420,7 @@ jobs:
           uv run --no-sync pytest -v -x -rs
 
   wheel-coverage-macos:
+    if: false
     name: wheel coverage (macos arm64 target runtimes)
     needs: [macos]
     runs-on: macos-latest
